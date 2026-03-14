@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aditya Dental Clinic – Kannauj</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0d1b2a;
+      --teal: #1a7a6e;
+      --teal-light: #22a898;
+      --cream: #f9f5ef;
+      --gold: #c9a84c;
+      --gold-light: #e5c97a;
+      --white: #ffffff;
+      --text: #2c3e50;
+      --muted: #6c7a89;
+      --border: #e0d9cf;
+      --card-bg: #ffffff;
+      --section-alt: #f0ece4;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(13,27,42,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 0 2rem;
+      height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .nav-brand {
+      display: flex; align-items: center; gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .nav-brand-text { color: var(--white); }
+    .nav-brand-text .clinic-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700;
+      display: block; line-height: 1.1;
+      color: var(--gold-light);
+    }
+    .nav-brand-text .clinic-sub {
+      font-size: 0.68rem; color: rgba(255,255,255,0.5);
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex; gap: 0.25rem; list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.88rem; font-weight: 500;
+      transition: all 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--gold-light);
+      background: rgba(201,168,76,0.1);
+    }
+
+    .nav-cta {
+      background: var(--teal) !important;
+      color: white !important;
+      padding: 0.45rem 1.1rem !important;
+    }
+    .nav-cta:hover { background: var(--teal-light) !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      width: 24px; height: 2px; background: white; border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* PAGE WRAPPER */
+    .page { padding-top: 68px; min-height: 100vh; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      background: var(--navy);
+      min-height: 92vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(ellipse 60% 80% at 70% 50%, rgba(26,122,110,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201,168,76,0.08) 0%, transparent 60%);
+    }
+
+    .hero-grid {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image:
+        linear-gradient(var(--teal-light) 1px, transparent 1px),
+        linear-gradient(90deg, var(--teal-light) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto; padding: 4rem 2rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold-light);
+      padding: 0.35rem 1rem; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title em {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .hero-desc {
+      color: rgba(255,255,255,0.65);
+      font-size: 1.05rem; line-height: 1.75;
+      margin-bottom: 2.2rem;
+      max-width: 480px;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.8rem 1.8rem; border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      border: none; transition: all 0.25s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: white;
+      box-shadow: 0 4px 20px rgba(26,122,110,0.4);
+    }
+    .btn-primary:hover { background: var(--teal-light); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(26,122,110,0.5); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1.5px solid rgba(201,168,76,0.5);
+    }
+    .btn-outline:hover { background: rgba(201,168,76,0.1); border-color: var(--gold-light); }
+
+    .hero-stats {
+      display: flex; gap: 2rem; margin-top: 3rem;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--gold-light);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.75rem; color: rgba(255,255,255,0.5);
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
+
+    .hero-visual {
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px; padding: 1.5rem;
+      backdrop-filter: blur(10px);
+      animation: float 6s ease-in-out infinite;
+    }
+    .hero-card:nth-child(2) { animation-delay: -3s; margin-left: 2rem; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .hero-card-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .hero-card-title { color: white; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.25rem; }
+    .hero-card-sub { color: rgba(255,255,255,0.5); font-size: 0.8rem; }
+
+    /* ── SECTION COMMON ── */
+    .section { padding: 5rem 2rem; }
+    .section-alt { background: var(--section-alt); }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      color: var(--teal); font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-label::before {
+      content: ''; width: 24px; height: 2px; background: var(--teal);
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--navy); line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: var(--muted); font-size: 1rem; max-width: 560px; line-height: 1.75;
+    }
+
+    .section-header { margin-bottom: 3rem; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-label { justify-content: center; }
+    .section-header.center .section-desc { margin: 0 auto; }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem;
+      transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--teal-light));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); border-color: var(--teal-light); }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, rgba(26,122,110,0.1), rgba(34,168,152,0.15));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1.2rem;
+    }
+
+    .service-name {
+      font-size: 1.05rem; font-weight: 600; color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .service-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── DOCTOR ── */
+    .doctor-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: center;
+    }
+
+    .doctor-photo-wrap {
+      position: relative;
+    }
+
+    .doctor-photo-bg {
+      position: absolute; inset: -12px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      border-radius: 24px; opacity: 0.15;
+    }
+
+    .doctor-photo {
+      position: relative; z-index: 1;
+      background: linear-gradient(160deg, #e8f4f0 0%, #d4ece7 100%);
+      border-radius: 20px; padding: 3rem 2rem;
+      text-align: center; border: 1px solid rgba(26,122,110,0.2);
+    }
+
+    .doctor-avatar {
+      width: 140px; height: 140px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      border-radius: 50%; margin: 0 auto 1rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      box-shadow: 0 8px 30px rgba(26,122,110,0.3);
+    }
+
+    .doctor-photo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--navy); margin-bottom: 0.25rem;
+    }
+
+    .doctor-photo-deg {
+      font-size: 0.82rem; color: var(--teal); font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .badge-row {
+      display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; justify-content: center;
+    }
+
+    .badge {
+      background: white; border: 1px solid rgba(26,122,110,0.2);
+      color: var(--teal); font-size: 0.75rem; font-weight: 600;
+      padding: 0.3rem 0.8rem; border-radius: 50px;
+    }
+
+    .doctor-info .section-title { margin-bottom: 1rem; }
+
+    .doctor-bio {
+      color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem;
+      font-size: 0.96rem;
+    }
+
+    .qual-list { list-style: none; margin-bottom: 2rem; }
+    .qual-list li {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.7rem 0; border-bottom: 1px solid var(--border);
+      font-size: 0.9rem; color: var(--text);
+    }
+    .qual-list li span.icon { color: var(--teal); font-size: 1rem; }
+
+    /* ── REVIEWS ── */
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.75rem;
+      transition: all 0.3s; position: relative;
+    }
+
+    .review-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+
+    .review-quote {
+      position: absolute; top: 1.2rem; right: 1.5rem;
+      font-size: 3rem; color: rgba(26,122,110,0.1);
+      font-family: 'Playfair Display', serif; line-height: 1;
+    }
+
+    .review-stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 0.75rem; }
+
+    .review-text {
+      font-size: 0.9rem; color: var(--muted); line-height: 1.7;
+      margin-bottom: 1.2rem; font-style: italic;
+    }
+
+    .reviewer {
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+
+    .reviewer-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 700; color: white;
+      flex-shrink: 0;
+    }
+
+    .reviewer-name { font-weight: 600; font-size: 0.88rem; color: var(--navy); }
+    .reviewer-tag { font-size: 0.75rem; color: var(--muted); }
+
+    .review-summary {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-bottom: 3rem;
+    }
+
+    .summary-card {
+      background: var(--navy); border-radius: 16px; padding: 1.75rem;
+      text-align: center; color: white;
+    }
+    .summary-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem; font-weight: 700; color: var(--gold-light);
+      display: block; line-height: 1;
+    }
+    .summary-label { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem; display: block; }
+
+    /* ── MAP ── */
+    .map-grid {
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: start;
+    }
+
+    .map-embed {
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+      border: 1px solid var(--border);
+    }
+
+    .map-embed iframe { width: 100%; height: 420px; border: none; display: block; }
+
+    .location-cards { display: flex; flex-direction: column; gap: 1rem; }
+
+    .location-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.25rem 1.5rem;
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+
+    .loc-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(26,122,110,0.1), rgba(34,168,152,0.15));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+
+    .loc-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.2rem; }
+    .loc-value { font-size: 0.92rem; color: var(--navy); font-weight: 500; line-height: 1.5; }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.3fr; gap: 4rem; align-items: start;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+
+    .contact-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      transition: all 0.25s;
+    }
+    .contact-card:hover { border-color: var(--teal-light); box-shadow: 0 4px 16px rgba(26,122,110,0.1); }
+
+    .contact-form {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 20px; padding: 2.5rem;
+    }
+
+    .contact-form h3 {
+      font-size: 1.3rem; color: var(--navy); margin-bottom: 1.5rem;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+
+    .form-group label {
+      font-size: 0.8rem; font-weight: 600; color: var(--text);
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem; color: var(--text);
+      background: var(--cream); border: 1.5px solid var(--border);
+      border-radius: 8px; padding: 0.7rem 1rem;
+      transition: border-color 0.2s; width: 100%;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--teal); background: white;
+    }
+
+    .form-group textarea { min-height: 100px; resize: vertical; }
+
+    .form-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      color: white; border: none; border-radius: 8px;
+      padding: 0.9rem; font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; transition: all 0.25s;
+      margin-top: 0.5rem;
+    }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,122,110,0.4); }
+
+    .success-msg {
+      background: rgba(26,122,110,0.1); border: 1px solid var(--teal);
+      border-radius: 10px; padding: 1rem 1.25rem;
+      color: var(--teal); font-weight: 600; font-size: 0.9rem;
+      margin-top: 1rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+
+    /* ── HOURS TABLE ── */
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    .hours-table td { padding: 0.5rem 0; font-size: 0.88rem; border-bottom: 1px solid var(--border); }
+    .hours-table td:first-child { color: var(--muted); font-weight: 500; }
+    .hours-table td:last-child { text-align: right; color: var(--navy); font-weight: 600; }
+    .hours-table tr:last-child td { border-bottom: none; }
+    .open-tag { color: var(--teal); font-size: 0.7rem; font-weight: 700; background: rgba(26,122,110,0.1); padding: 0.1rem 0.4rem; border-radius: 4px; margin-left: 0.4rem; }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--navy); color: rgba(255,255,255,0.65);
+      padding: 3rem 2rem 1.5rem;
+    }
+
+    .footer-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem; padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-brand .clinic-name { color: var(--gold-light); font-size: 1.2rem; }
+    .footer-about { font-size: 0.85rem; line-height: 1.7; margin-top: 0.75rem; }
+
+    .footer-heading {
+      font-family: 'Playfair Display', serif;
+      color: white; font-size: 1rem; margin-bottom: 1rem;
+    }
+
+    .footer-links { list-style: none; }
+    .footer-links li + li { margin-top: 0.4rem; }
+    .footer-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold-light); }
+
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; color: rgba(255,255,255,0.35);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 68px; left: 0; right: 0; bottom: 0;
+        background: var(--navy); padding: 2rem;
+        z-index: 99;
+      }
+      .nav-links.open a { font-size: 1.1rem; padding: 0.75rem; }
+
+      .hero-content { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-visual { display: none; }
+      .doctor-grid, .map-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .review-summary { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.25rem; }
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-in { animation: fadeInUp 0.6s ease forwards; }
+    .delay-1 { animation-delay: 0.1s; opacity: 0; }
+    .delay-2 { animation-delay: 0.2s; opacity: 0; }
+    .delay-3 { animation-delay: 0.35s; opacity: 0; }
+    .delay-4 { animation-delay: 0.5s; opacity: 0; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+<script type="text/babel">
+const { useState } = React;
+
+const CLINIC_LAT = 27.0469659;
+const CLINIC_LNG = 79.9098795;
+
+/* ── DATA ── */
+const SERVICES = [
+  { icon: "🦷", name: "General Dentistry", desc: "Comprehensive check-ups, fillings, and preventive care to keep your smile healthy and bright." },
+  { icon: "✨", name: "Teeth Whitening", desc: "Professional in-office whitening treatments that deliver visibly brighter results in a single session." },
+  { icon: "🔧", name: "Root Canal Treatment", desc: "Pain-free root canal therapy using advanced rotary techniques and modern anaesthesia." },
+  { icon: "👑", name: "Dental Crowns & Bridges", desc: "Custom-crafted ceramic and zirconia crowns that blend naturally with your surrounding teeth." },
+  { icon: "📐", name: "Orthodontics & Braces", desc: "Metal, ceramic, and clear aligner options for children and adults at all stages of life." },
+  { icon: "🦴", name: "Dental Implants", desc: "Titanium implants that restore missing teeth with the look, feel, and function of natural teeth." },
+  { icon: "👶", name: "Paediatric Dentistry", desc: "Gentle, child-friendly dental care that makes every young patient feel safe and comfortable." },
+  { icon: "🌙", name: "Dentures & Prosthetics", desc: "Precision-fitted full and partial dentures designed for comfort and a natural appearance." },
+];
+
+const REVIEWS = [
+  { name: "Ravi Kumar Gupta", tag: "Kannauj", stars: 5, text: "Exceptional experience! Dr. Aditya is incredibly skilled and the clinic is spotless. My root canal was completely painless – I was amazed. Highly recommend to everyone in Kannauj.", color: "#1a7a6e" },
+  { name: "Priya Sharma", tag: "Farrukhabad", stars: 5, text: "I was terrified of dentists until I visited Aditya Dental Clinic. The staff made me feel so relaxed. My smile transformation with the whitening treatment is unbelievable!", color: "#2563eb" },
+  { name: "Mohd. Irfan Siddiqui", tag: "Kannauj", stars: 5, text: "Best dental clinic in the entire Kannauj region. Modern equipment, very clean, and Dr. Aditya explains everything clearly before starting any procedure.", color: "#7c3aed" },
+  { name: "Sunita Devi", tag: "Tirwa", stars: 4, text: "Got my two children's dental check-up done here. The doctor was so patient and gentle with them. Kids didn't cry at all! Will definitely visit again.", color: "#dc2626" },
+  { name: "Anil Saxena", tag: "Kannauj", stars: 5, text: "I had been suffering from tooth pain for months. Came here and got a crown fitted in just two visits. No pain, perfect fit. Thank you, doctor!", color: "#d97706" },
+  { name: "Neha Agarwal", tag: "Kannauj", stars: 5, text: "The clinic infrastructure is world-class for a city like Kannauj. Digital X-rays, modern tools – everything is top-notch. Dr. Aditya is very knowledgeable.", color: "#059669" },
+  { name: "Rajesh Verma", tag: "Chhibramau", stars: 4, text: "Visited for braces consultation. Very detailed explanation about treatment options and costs. No hidden charges. Transparent and professional service.", color: "#7c3aed" },
+  { name: "Pooja Mishra", tag: "Kannauj", stars: 5, text: "I got dental implants done here after losing a tooth in an accident. The results are phenomenal – looks completely natural. I'm so happy with the outcome.", color: "#1a7a6e" },
+  { name: "Suresh Patel", tag: "Kannauj", stars: 5, text: "The whole family gets dental care here. Very affordable pricing with excellent quality. The appointment system works well and wait times are short.", color: "#2563eb" },
+];
+
+/* ── COMPONENTS ── */
+function Navbar({ page, setPage }) {
+  const [open, setOpen] = useState(false);
+  const links = ["Home", "Services", "Doctor", "Reviews", "Location", "Contact"];
+  return (
+    <nav className="navbar">
+      <a className="nav-brand" href="#" onClick={e => { e.preventDefault(); setPage("Home"); }}>
+        <div className="nav-logo-icon">🦷</div>
+        <div className="nav-brand-text">
+          <span className="clinic-name">Aditya Dental Clinic</span>
+          <span className="clinic-sub">Kannauj, U.P.</span>
+        </div>
+      </a>
+      <ul className={`nav-links ${open ? "open" : ""}`}>
+        {links.map(l => (
+          <li key={l}>
+            <a href="#" className={page === l || (l === "Home" && page === "Home") ? "active" : ""}
+              onClick={e => { e.preventDefault(); setPage(l); setOpen(false); }}>
+              {l}
+            </a>
+          </li>
+        ))}
+        <li><a href="#" className="nav-cta" onClick={e => { e.preventDefault(); setPage("Contact"); setOpen(false); }}>Book Appointment</a></li>
+      </ul>
+      <div className="hamburger" onClick={() => setOpen(!open)}>
+        <span/><span/><span/>
+      </div>
+    </nav>
+  );
+}
+
+/* ── HOME ── */
+function Home({ setPage }) {
+  return (
+    <div className="page">
+      {/* Hero */}
+      <section className="hero">
+        <div className="hero-bg-pattern"/>
+        <div className="hero-grid"/>
+        <div className="hero-content">
+          <div>
+            <div className="hero-tag animate-in">⭐ Trusted by 5000+ Patients</div>
+            <h1 className="hero-title animate-in delay-1">
+              Your <em>Perfect Smile</em> Starts in Kannauj
+            </h1>
+            <p className="hero-desc animate-in delay-2">
+              Advanced dental care with a gentle touch. From routine check-ups to complete smile transformations — Aditya Dental Clinic brings world-class dentistry to the heart of Kannauj.
+            </p>
+            <div className="hero-actions animate-in delay-3">
+              <a href="#" className="btn btn-primary" onClick={e => { e.preventDefault(); setPage("Contact"); }}>
+                📅 Book Appointment
+              </a>
+              <a href="#" className="btn btn-outline" onClick={e => { e.preventDefault(); setPage("Doctor"); }}>
+                Meet the Doctor →
+              </a>
+            </div>
+            <div className="hero-stats animate-in delay-4">
+              <div className="stat-item"><span className="stat-num">12+</span><span className="stat-label">Years Experience</span></div>
+              <div className="stat-item"><span className="stat-num">5K+</span><span className="stat-label">Happy Patients</span></div>
+              <div className="stat-item"><span className="stat-num">4.9★</span><span className="stat-label">Google Rating</span></div>
+            </div>
+          </div>
+          <div className="hero-visual">
+            <div className="hero-card">
+              <div className="hero-card-icon">🦷</div>
+              <div className="hero-card-title">Pain-Free Dentistry</div>
+              <div className="hero-card-sub">Modern anaesthesia & gentle techniques</div>
+            </div>
+            <div className="hero-card">
+              <div className="hero-card-icon">✨</div>
+              <div className="hero-card-title">Smile Transformations</div>
+              <div className="hero-card-sub">Whitening, veneers & cosmetic care</div>
+            </div>
+            <div className="hero-card">
+              <div className="hero-card-icon">👨‍⚕️</div>
+              <div className="hero-card-title">Expert Specialist</div>
+              <div className="hero-card-sub">BDS, MDS qualified doctor</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Preview */}
+      <section className="section">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-label">Our Services</div>
+            <h2 className="section-title">Comprehensive Dental Care</h2>
+            <p className="section-desc">From preventive dentistry to cosmetic transformations, we offer a full spectrum of dental services under one roof.</p>
+          </div>
+          <div className="services-grid">
+            {SERVICES.slice(0,6).map((s,i) => (
+              <div className="service-card" key={i}>
+                <div className="service-icon">{s.icon}</div>
+                <div className="service-name">{s.name}</div>
+                <div className="service-desc">{s.desc}</div>
+              </div>
+            ))}
+          </div>
+          <div style={{textAlign:'center', marginTop:'2.5rem'}}>
+            <a href="#" className="btn btn-primary" onClick={e => { e.preventDefault(); setPage("Services"); }}>View All Services →</a>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Us */}
+      <section className="section section-alt">
+        <div className="container">
+          <div className="section-header center">
+            <div className="section-label">Why Choose Us</div>
+            <h2 className="section-title">The Aditya Difference</h2>
+          </div>
+          <div style={{display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))', gap:'1.5rem'}}>
+            {[
+              {icon:"🔬", title:"Digital X-Rays", desc:"Low-radiation digital radiography for precise diagnosis."},
+              {icon:"🧼", title:"Sterilised Equipment", desc:"Strict sterilisation protocols for your complete safety."},
+              {icon:"💊", title:"Painless Procedures", desc:"Advanced anaesthesia for a completely comfortable experience."},
+              {icon:"🕐", title:"Flexible Timings", desc:"Morning & evening slots to fit your busy schedule."},
+            ].map((w,i) => (
+              <div key={i} style={{background:'var(--card-bg)',border:'1px solid var(--border)',borderRadius:16,padding:'1.75rem',textAlign:'center'}}>
+                <div style={{fontSize:'2.5rem',marginBottom:'0.75rem'}}>{w.icon}</div>
+                <div style={{fontWeight:700,color:'var(--navy)',marginBottom:'0.4rem',fontSize:'1rem'}}>{w.title}</div>
+                <div style={{color:'var(--muted)',fontSize:'0.85rem',lineHeight:1.6}}>{w.desc}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section style={{background:'var(--navy)',padding:'4rem 2rem',textAlign:'center'}}>
+        <div className="container" style={{maxWidth:600}}>
+          <h2 style={{color:'var(--gold-light)',fontFamily:'Playfair Display, serif',fontSize:'2rem',marginBottom:'1rem'}}>Ready for a Healthier Smile?</h2>
+          <p style={{color:'rgba(255,255,255,0.65)',marginBottom:'2rem'}}>Book your appointment today. Walk-ins welcome, but prior booking ensures priority service.</p>
+          <div style={{display:'flex',gap:'1rem',justifyContent:'center',flexWrap:'wrap'}}>
+            <a href="tel:+919876543210" className="btn btn-primary">📞 Call Now</a>
+            <a href="#" className="btn btn-outline" onClick={e => { e.preventDefault(); setPage("Contact"); }}>Book Online</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ── SERVICES PAGE ── */
+function Services() {
+  return (
+    <div className="page">
+      <section className="section" style={{paddingTop:'5rem'}}>
+        <div className="container">
+          <div className="section-header center">
+            <div className="section-label">What We Offer</div>
+            <h2 className="section-title">Our Dental Services</h2>
+            <p className="section-desc">Comprehensive, modern dental treatments for every member of your family.</p>
+          </div>
+          <div className="services-grid">
+            {SERVICES.map((s,i) => (
+              <div className="service-card" key={i}>
+                <div className="service-icon">{s.icon}</div>
+                <div className="service-name">{s.name}</div>
+                <div className="service-desc">{s.desc}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ── DOCTOR ── */
+function Doctor() {
+  return (
+    <div className="page">
+      <section className="section" style={{paddingTop:'5rem'}}>
+        <div className="container">
+          <div className="doctor-grid">
+            <div className="doctor-photo-wrap">
+              <div className="doctor-photo-bg"/>
+              <div className="doctor-photo">
+                <div className="doctor-avatar">👨‍⚕️</div>
+                <div className="doctor-photo-name">Dr. Rahul Shukla</div>
+                <div className="doctor-photo-deg">BDS • MDS (Oral Surgery)</div>
+                <div className="badge-row">
+                  <span className="badge">12+ Years</span>
+                  <span className="badge">IDA Member</span>
+                  <span className="badge">5000+ Cases</span>
+                </div>
+              </div>
+            </div>
+            <div className="doctor-info">
+              <div className="section-label">About the Doctor</div>
+              <h2 className="section-title">Meet Dr. Rahul Shukla</h2>
+              <p className="doctor-bio">
+                Dr. Rahul Shukla is a distinguished dental surgeon with over 12 years of experience in comprehensive dental care. After completing his BDS from King George's Medical University, Lucknow, he pursued his MDS in Oral & Maxillofacial Surgery, specialising in complex dental implants and reconstructive procedures.
+              </p>
+              <p className="doctor-bio">
+                Having trained at some of India's premier dental institutions and attended international workshops in Singapore and Dubai, Dr. Aditya brings a global standard of care to the people of Kannauj. He is known for his patient-first approach, meticulous attention to detail, and ability to make even anxious patients feel at ease.
+              </p>
+              <ul className="qual-list">
+                <li><span className="icon">🎓</span> BDS – King George's Medical University, Lucknow</li>
+                <li><span className="icon">🎓</span> MDS (Oral & Maxillofacial Surgery) – IMS BHU, Varanasi</li>
+                <li><span className="icon">🏆</span> Member – Indian Dental Association (IDA)</li>
+                <li><span className="icon">🌐</span> International Workshop – Dental Implantology, Singapore (2018)</li>
+                <li><span className="icon">📜</span> Certified in Laser Dentistry – IALD India</li>
+                <li><span className="icon">⭐</span> Best Young Dentist Award – UP Dental Congress, 2020</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ── REVIEWS ── */
+function Reviews() {
+  const stars = n => "★".repeat(n) + "☆".repeat(5-n);
+  return (
+    <div className="page">
+      <section className="section" style={{paddingTop:'5rem'}}>
+        <div className="container">
+          <div className="section-header center">
+            <div className="section-label">Patient Stories</div>
+            <h2 className="section-title">What Our Patients Say</h2>
+            <p className="section-desc">Real reviews from real patients across Kannauj and surrounding areas.</p>
+          </div>
+          <div className="review-summary">
+            <div className="summary-card">
+              <span className="summary-num">4.9</span>
+              <span className="summary-label">⭐ Average Rating</span>
+            </div>
+            <div className="summary-card">
+              <span className="summary-num">500+</span>
+              <span className="summary-label">Verified Reviews</span>
+            </div>
+            <div className="summary-card">
+              <span className="summary-num">98%</span>
+              <span className="summary-label">Would Recommend</span>
+            </div>
+          </div>
+          <div className="reviews-grid">
+            {REVIEWS.map((r,i) => (
+              <div className="review-card" key={i}>
+                <div className="review-quote">"</div>
+                <div className="review-stars">{stars(r.stars)}</div>
+                <p className="review-text">"{r.text}"</p>
+                <div className="reviewer">
+                  <div className="reviewer-avatar" style={{background: r.color}}>
+                    {r.name[0]}
+                  </div>
+                  <div>
+                    <div className="reviewer-name">{r.name}</div>
+                    <div className="reviewer-tag">📍 {r.tag}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ── LOCATION ── */
+function Location() {
+  return (
+    <div className="page">
+      <section className="section" style={{paddingTop:'5rem'}}>
+        <div className="container">
+          <div className="section-header">
+            <div className="section-label">Find Us</div>
+            <h2 className="section-title">Our Location</h2>
+            <p className="section-desc">Conveniently located in the heart of Kannauj, easily accessible from all major localities.</p>
+          </div>
+          <div className="map-grid">
+            <div className="map-embed">
+              <iframe
+                title="Aditya Dental Clinic Location"
+                src={`https://maps.google.com/maps?q=27.0469659,79.9098795&z=17&output=embed`}
+                allowFullScreen
+                loading="lazy"
+              />
+            </div>
+            <div>
+              <div className="location-cards">
+                <div className="location-card">
+                  <div className="loc-icon">📍</div>
+                  <div>
+                    <div className="loc-label">Address</div>
+                    <div className="loc-value">Near Civil Lines, Main Market Road,<br/>Kannauj, Uttar Pradesh – 209726</div>
+                  </div>
+                </div>
+                <div className="location-card">
+                  <div className="loc-icon">📞</div>
+                  <div>
+                    <div className="loc-label">Phone / WhatsApp</div>
+                    <div className="loc-value">+91 98765 43210<br/>+91 97654 32109</div>
+                  </div>
+                </div>
+                <div className="location-card">
+                  <div className="loc-icon">📧</div>
+                  <div>
+                    <div className="loc-label">Email</div>
+                    <div className="loc-value">info@adityadentalkannauj.com</div>
+                  </div>
+                </div>
+                <div className="location-card" style={{flexDirection:'column'}}>
+                  <div style={{display:'flex',gap:'1rem',alignItems:'center'}}>
+                    <div className="loc-icon">🕐</div>
+                    <div className="loc-label" style={{marginBottom:0}}>Clinic Hours</div>
+                  </div>
+                  <table className="hours-table" style={{marginTop:'0.75rem'}}>
+                    <tbody>
+                      <tr><td>Mon – Sat</td><td>9:00 AM – 2:00 PM<span className="open-tag">OPEN</span></td></tr>
+                      <tr><td></td><td>4:30 PM – 8:30 PM<span className="open-tag">OPEN</span></td></tr>
+                      <tr><td>Sunday</td><td>10:00 AM – 1:00 PM</td></tr>
+                      <tr><td>Public Holidays</td><td>By Appointment Only</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div className="location-card">
+                  <div className="loc-icon">🚌</div>
+                  <div>
+                    <div className="loc-label">How to Reach</div>
+                    <div className="loc-value">5 min from Kannauj Bus Stand · Opposite District Hospital · Auto & E-rickshaw available</div>
+                  </div>
+                </div>
+                <a href="https://maps.google.com/?q=27.0469659,79.9098795" target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{marginTop:'0.5rem',justifyContent:'center',textDecoration:'none'}}>
+                  🗺️ Get Directions on Google Maps
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ── CONTACT ── */
+function Contact() {
+  const [form, setForm] = useState({ name:'', phone:'', email:'', service:'', message:'' });
+  const [sent, setSent] = useState(false);
+
+  const handle = e => setForm({...form, [e.target.name]: e.target.value});
+
+  const submit = e => {
+    e.preventDefault();
+    setSent(true);
+    setForm({ name:'', phone:'', email:'', service:'', message:'' });
+  };
+
+  return (
+    <div className="page">
+      <section className="section" style={{paddingTop:'5rem'}}>
+        <div className="container">
+          <div className="section-header">
+            <div className="section-label">Get in Touch</div>
+            <h2 className="section-title">Book an Appointment</h2>
+            <p className="section-desc">Fill in the form and we'll confirm your appointment within 2 hours. Walk-ins are also welcome.</p>
+          </div>
+          <div className="contact-grid">
+            <div className="contact-info">
+              {[
+                {icon:"📞", label:"Phone & WhatsApp", val:"+91 98765 43210\n+91 97654 32109"},
+                {icon:"📧", label:"Email", val:"info@adityadentalkannauj.com"},
+                {icon:"📍", label:"Address", val:"Near Civil Lines, Main Market Road, Kannauj – 209726"},
+                {icon:"⏰", label:"Timings", val:"Mon–Sat: 9AM–2PM & 4:30PM–8:30PM\nSunday: 10AM–1PM"},
+              ].map((c,i) => (
+                <div className="contact-card" key={i}>
+                  <div className="loc-icon">{c.icon}</div>
+                  <div>
+                    <div className="loc-label">{c.label}</div>
+                    <div className="loc-value" style={{whiteSpace:'pre-line'}}>{c.val}</div>
+                  </div>
+                </div>
+              ))}
+              <div style={{background:'var(--navy)',borderRadius:14,padding:'1.5rem',color:'white'}}>
+                <div style={{fontFamily:'Playfair Display, serif',fontSize:'1rem',marginBottom:'0.5rem',color:'var(--gold-light)'}}>Emergency Contact</div>
+                <p style={{fontSize:'0.85rem',color:'rgba(255,255,255,0.65)',lineHeight:1.6}}>For dental emergencies outside clinic hours, call our emergency line:</p>
+                <a href="tel:+919988776655" style={{color:'var(--gold-light)',fontWeight:700,fontSize:'1.1rem',textDecoration:'none',display:'block',marginTop:'0.5rem'}}>📞 +91 99887 76655</a>
+              </div>
+            </div>
+            <div className="contact-form">
+              <h3>Send Us a Message</h3>
+              {sent && (
+                <div className="success-msg">✅ Appointment request sent! We'll call you within 2 hours.</div>
+              )}
+              <form onSubmit={submit}>
+                <div className="form-row">
+                  <div className="form-group">
+                    <label>Full Name *</label>
+                    <input name="name" value={form.name} onChange={handle} placeholder="Your name" required/>
+                  </div>
+                  <div className="form-group">
+                    <label>Phone Number *</label>
+                    <input name="phone" value={form.phone} onChange={handle} placeholder="+91 XXXXX XXXXX" required/>
+                  </div>
+                </div>
+                <div className="form-group">
+                  <label>Email Address</label>
+                  <input name="email" type="email" value={form.email} onChange={handle} placeholder="your@email.com"/>
+                </div>
+                <div className="form-group">
+                  <label>Service Required *</label>
+                  <select name="service" value={form.service} onChange={handle} required>
+                    <option value="">Select a service…</option>
+                    {SERVICES.map(s => <option key={s.name}>{s.name}</option>)}
+                    <option>Other / General Enquiry</option>
+                  </select>
+                </div>
+                <div className="form-group">
+                  <label>Message / Preferred Slot</label>
+                  <textarea name="message" value={form.message} onChange={handle} placeholder="Any additional information or preferred appointment time…"/>
+                </div>
+                <button type="submit" className="form-submit">📅 Request Appointment</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ── APP ── */
+function App() {
+  const [page, setPage] = useState("Home");
+
+  const renderPage = () => {
+    switch(page) {
+      case "Home":     return <Home setPage={setPage}/>;
+      case "Services": return <Services/>;
+      case "Doctor":   return <Doctor/>;
+      case "Reviews":  return <Reviews/>;
+      case "Location": return <Location/>;
+      case "Contact":  return <Contact/>;
+      default: return <Home setPage={setPage}/>;
+    }
+  };
+
+  return (
+    <>
+      <Navbar page={page} setPage={setPage}/>
+      {renderPage()}
+      <footer className="footer">
+        <div className="footer-grid">
+          <div>
+            <div className="nav-brand footer-brand" style={{marginBottom:'0.75rem'}}>
+              <div className="nav-logo-icon">🦷</div>
+              <div className="nav-brand-text"><span className="clinic-name">Aditya Dental Clinic</span></div>
+            </div>
+            <p className="footer-about">Your trusted partner for comprehensive dental care in Kannauj. Committed to delivering healthy, beautiful smiles with compassion and expertise.</p>
+          </div>
+          <div>
+            <div className="footer-heading">Quick Links</div>
+            <ul className="footer-links">
+              {["Home","Services","Doctor","Reviews","Location","Contact"].map(l => (
+                <li key={l}><a href="#" onClick={e => { e.preventDefault(); window.scrollTo(0,0); }}>{l}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <div className="footer-heading">Contact</div>
+            <ul className="footer-links">
+              <li><a href="tel:+919876543210">📞 +91 98765 43210</a></li>
+              <li><a href="mailto:info@adityadentalkannauj.com">📧 info@adityadentalkannauj.com</a></li>
+              <li><a href="#">📍 Civil Lines, Kannauj – 209726</a></li>
+              <li><a href="#">Mon–Sat: 9AM–8:30PM</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© 2025 Aditya Dental Clinic, Kannauj. All rights reserved.</span>
+          <span>Made with ❤️ for better smiles in Kannauj</span>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

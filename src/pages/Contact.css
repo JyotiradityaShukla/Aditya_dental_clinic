@@ -1,0 +1,33 @@
+.emergency-card {
+  background: var(--navy);
+  border-radius: 14px;
+  padding: 1.5rem;
+  color: white;
+}
+
+.emergency-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--gold-light);
+}
+
+.emergency-desc {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.6;
+}
+
+.emergency-num {
+  color: var(--gold-light);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .form-row     { grid-template-columns: 1fr; }
+}

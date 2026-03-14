@@ -1,0 +1,19 @@
+.location-card--col {
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.loc-hours-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.directions-btn {
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .map-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
